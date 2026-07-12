@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Profile Clone</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+ *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#efefef;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+/* profile pic  */
+
+.profile{
+width:100%;
+max-width:420px;
+background-color: #fff;
+color:#0f0f0f;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+min-height:100vh;
+position:relative;
+}
+
+/*==========================
+HEADER
+==========================*/
+
+.top-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 15px;
+}
+
+.top-header i{
+font-size:25px;
+color:#000;
+cursor:pointer;
+}
+
+.username{
+font-size:24px;
+font-weight:700;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.right{
+display:flex;
+gap:18px;
+}
+
+/*==========================
+PROFILE
+==========================*/
+
+.profile-section{
+display:flex;
+padding:20px 15px;
+align-items:center;
+}
+
+.profile-image{
+position:relative;
+width:90px;
+height:90px;
+}
+
+.profile-image img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #444;
+}
+
+.add-icon{
+position:absolute;
+bottom:0;
+right:0;
+width:26px;
+height:26px;
+background-color: #000;
+color:#fff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:14px;
+}
+
+.profile-right{
+flex:1;
+padding-left:20px;
+}
+
+.profile-right h5{
+font-size:22px;
+margin-bottom:15px;
+}
+
+.profile-stats{
+display:flex;
+justify-content:space-between;
+}
+
+.profile-stats h4{
+font-size:24px;
+margin-bottom:5px;
+}
+
+.profile-stats span{
+font-size:14px;
+color:#000;
+}
+
+/*==========================
+BUTTONS
+==========================*/
+
+.profile-buttons{
+display:flex;
+gap:10px;
+padding:0 15px 20px;
+}
+
+.profile-buttons button{
+flex:1;
+height:42px;
+background:#b5b3b3;
+border:none;
+color:#000;
+border-radius:10px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+}
+
+.icon-btn{
+max-width:50px;
+}
+
+/*==========================
+HIGHLIGHTS
+==========================*/
+
+.highlights{
+display:flex;
+overflow-x:auto;
+gap:18px;
+padding:0 15px 20px;
+}
+
+.highlights::-webkit-scrollbar{
+display:none;
+}
+
+.highlight{
+flex:0 0 auto;
+text-align:center;
+}
+
+.highlight img,
+.circle{
+width:72px;
+height:72px;
+border-radius:50%;
+border:2px solid #555;
+object-fit:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+}
+
+.highlight p{
+margin-top:8px;
+font-size:13px;
+color:#000;
+}
+
+/*==========================
+TABS
+==========================*/
+
+.tabs{
+display:flex;
+justify-content:space-around;
+align-items:center;
+padding:12px 0;
+border-top:1px solid #222;
+border-bottom:1px solid #222;
+}
+
+.tab{
+width:25%;
+text-align:center;
+padding:8px 0;
+}
+
+.tab i{
+font-size:24px;
+color:#000;
+}
+
+.tab.active{
+border-bottom:2px solid #000;
+}
+
+.tab.active i{
+color:#000;
+}
+
+/*==========================
+POST GRID
+==========================*/
+
+.posts-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:2px;
+/* padding-bottom:10px; */
+}
+
+.post-item{
+position:relative;
+/* background:#222; */
+aspect-ratio:1/1;
+overflow:hidden;
+}
+
+.post-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.reel-icon{
+position:absolute;
+top:8px;
+right:8px;
+color:#000;
+font-size:18px;
+}
+
+
+/*==========================
+RESPONSIVE
+==========================*/
+
+@media(max-width:480px){
+
+body{
+padding:0;
+}
+
+.profile{
+max-width:100%;
+border-radius:0;
+}
+
+.profile-right h5{
+font-size:18px;
+}
+
+.profile-stats h4{
+font-size:20px;
+}
+
+.profile-buttons button{
+font-size:13px;
+}
+
+.highlight img,
+.circle{
+width:65px;
+height:65px;
+}
+
+}
+nav a{
+    text-decoration:none;
+    color:#000;
+    font-size:24px;
+}
+
+nav a:hover{
+    color:#ff007f;
+}
+
+nav a .active{
+    color:#ff007f;
+}
+nav{
+
+position:fixed;
+
+bottom:0;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:100%;
+
+max-width:420px;
+
+background:#fff;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:15px 0;
+
+border-top:1px solid #ddd;
+
+}
+
+nav i{
+
+font-size:24px;
+
+cursor:pointer;
+
+}
+
+.active{
+
+color:#ff007f;
+
+}
+
+
+/* serach opage  */
+  
+/* ================= HEADER ================= */
+
+</style>
+
+
+</head>
+<body>
+
+<div class="profile">
+
+<!--================ HEADER =================-->
+
+<header class="top-header">
+
+<div class="left">
+<i class="fa-solid fa-plus"></i>
+</div>
+
+<div class="username">
+<b>baloch_khan12334</b>
+<i class="fa-solid fa-angle-down"></i>
+</div>
+
+<div class="right">
+
+<i class="fa-brands fa-threads"></i>
+
+<i class="fa-solid fa-bars"></i>
+
+</div>
+
+</header>
+
+<!--================ PROFILE =================-->
+
+<section class="profile-section">
+
+<div class="profile-left">
+
+<div class="profile-image">
+
+<img src="assets/images/1.jpg" alt="">
+
+<div class="add-icon">
+
+<i class="fa-solid fa-plus"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="profile-right">
+
+<h5>A M Web Baloch</h5>
+
+<div class="profile-stats">
+
+<div>
+
+<h4>5</h4>
+
+<span>Posts</span>
+
+</div>
+
+<div>
+
+<h4>132</h4>
+
+<span>Followers</span>
+
+</div>
+
+<div>
+
+<h4>524</h4>
+
+<span>Following</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================ BUTTONS =================-->
+
+<div class="profile-buttons">
+
+<button>Edit Profile</button>
+
+<button>Share Profile</button>
+
+<button class="icon-btn">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</button>
+
+</div>
+
+<!--================ HIGHLIGHTS =================-->
+
+<section class="highlights">
+
+<div class="highlight">
+
+<div class="circle new">
+
+<i class="fa-solid fa-plus"></i>
+
+</div>
+
+<p>New</p>
+
+</div>
+
+<div class="highlight">
+
+<img src="assets/images/2.jpg">
+
+<p>Highlights</p>
+
+</div>
+
+<div class="highlight">
+
+<img src="assets/images/3.jpg">
+
+<p>Highlights</p>
+
+</div>
+
+<div class="highlight">
+
+<img src="assets/images/4.jpg">
+
+<p>Highlights</p>
+
+</div>
+
+<div class="highlight">
+
+<img src="assets/images/5.jpg">
+
+<p>Highlights</p>
+
+</div>
+
+</section>
+
+<!--================ TABS =================-->
+
+<div class="tabs">
+
+<div class="tab active">
+
+<i class="fa-solid fa-table-cells"></i>
+
+</div>
+
+<div class="tab">
+
+<i class="fa-regular fa-circle-play"></i>
+
+</div>
+
+<div class="tab">
+
+<i class="fa-solid fa-repeat"></i>
+
+</div>
+
+<div class="tab">
+
+<i class="fa-regular fa-user"></i>
+
+</div>
+
+</div>
+<!--================ POSTS GRID =================-->
+
+<section class="posts-grid">
+
+<div class="post-item">
+<img src="assets/images/12.png" alt="">
+<i class="fa-solid fa-clapperboard reel-icon"></i>
+</div>
+
+<div class="post-item">
+<img src="assets/images/7.jpg" alt="">
+<i class="fa-solid fa-clapperboard reel-icon"></i>
+</div>
+
+<div class="post-item">
+<img src="assets/images/16.png" alt="">
+</div>
+
+<div class="post-item">
+<img src="assets/images/9.png" alt="">
+<i class="fa-solid fa-clapperboard reel-icon"></i>
+</div>
+
+<div class="post-item">
+<img src="assets/images/10.png" alt="">
+<i class="fa-solid fa-clapperboard reel-icon"></i>
+</div>
+
+<div class="post-item">
+<img src="assets/images/11.png" alt="">
+</div>
+
+<div class="post-item">
+<img src="assets/images/13.png" alt="">
+</div>
+
+<div class="post-item">
+<img src="assets/images/14.png" alt="">
+</div>
+
+<div class="post-item">
+<img src="assets/images/15.png" alt="">
+</div>
+<!-- BOTTOM NAV -->
+
+<nav>
+
+    <a href="index.html">
+        <i class="fa-solid fa-house active"></i>
+    </a>
+
+    <a href="serach.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+
+    <a href="create.html">
+        <i class="fa-regular fa-square-plus"></i>
+    </a>
+
+    <a href="notification.html">
+        <i class="fa-regular fa-heart"></i>
+    </a>
+
+    <a href="profile.html">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+
+</nav>
+</section>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
